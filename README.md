@@ -27,7 +27,7 @@ Open a Codex or Claude Code session at the repository root. The installer copies
 | [Investigate a KPI drop](skills/investigate-kpi-drop/SKILL.md) | `$investigate-kpi-drop` | `/investigate-kpi-drop` |
 | [Audit campaign attribution](skills/audit-campaign-attribution/SKILL.md) | `$audit-campaign-attribution` | `/audit-campaign-attribution` |
 
-For a first run, ask the KPI skill to investigate `docs/data/fieldnote/daily-kpis.csv` using April 13–19, 2026 as the baseline and April 20–26, 2026 as the current period. Ask the attribution skill to reconcile `docs/data/fieldnote/crm-links.csv` with `docs/data/fieldnote/ga4-sessions.csv`. To use your own files, follow the [CSV input formats](skills/input-formats.md).
+For a first run, ask the KPI skill to investigate `docs/data/fieldnote/daily-kpis.csv` using April 13–19, 2026 as the baseline and April 20–26, 2026 as the current period. Ask the attribution skill to reconcile `docs/data/fieldnote/crm-links.csv` with `docs/data/fieldnote/ga4-sessions.csv`. To use your own files, follow the [KPI format](skills/investigate-kpi-drop/references/input-formats.md) or the [link and session formats](skills/audit-campaign-attribution/references/input-formats.md).
 
 The helper also runs directly without an agent.
 

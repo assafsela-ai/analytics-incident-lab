@@ -27,7 +27,7 @@ function install() {
     folder: path.join(project, location, "skills", name),
     files: {
       "SKILL.md": path.join(root, "skills", name, "SKILL.md"),
-      "references/input-formats.md": path.join(root, "skills", "input-formats.md"),
+      "references/input-formats.md": path.join(root, "skills", name, "references", "input-formats.md"),
       "scripts/analyze.cjs": path.join(root, "tools", "analyze.cjs"),
       "scripts/engine.cjs": path.join(root, "docs", "engine.js")
     }

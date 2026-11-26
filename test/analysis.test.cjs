@@ -93,3 +93,27 @@ test("both packages install cleanly and run inside a project using ES modules", 
   assert.throws(() => run(install), /different contents/);
   assert.match(fs.readFileSync(touched, "utf8"), /custom text/);
 });
+
+test("the eval CLI prepares isolated runs and scores saved answers", (t) => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "analytics-evals-"));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  const runner = path.join(root, "data-agent-evals/run.cjs");
+  const run = (...args) => execFileSync(process.execPath, [runner, ...args], { encoding: "utf8", stdio: "pipe" });
+  const baseline = path.join(temp, "baseline");
+  const enabled = path.join(temp, "with-skills");
+  run("prepare", baseline);
+  run("prepare", enabled, "--with-skills", "codex");
+  for (const item of evalCases) {
+    const empty = path.join(baseline, item.id);
+    assert(fs.existsSync(path.join(empty, "PROMPT.md")));
+    assert(!fs.existsSync(path.join(empty, ".agents")));
+    assert(!fs.existsSync(path.join(empty, "cases.json")));
+    assert(fs.existsSync(path.join(enabled, item.id, ".agents/skills")));
+    assert(!fs.existsSync(path.join(enabled, item.id, ".claude")));
+    const answer = JSON.stringify(reference(item));
+    fs.writeFileSync(path.join(empty, "result.json"), "\uFEFF```json\n" + answer + "\n```", "utf16le");
+  }
+  assert.match(run("score", baseline), /Total: 31\/31/);
+  fs.writeFileSync(path.join(baseline, evalCases[0].id, "result.json"), "{}");
+  assert.throws(() => run("score", baseline), (error) => error.status === 1 && /Total: 20\/31/.test(error.stdout));
+});
