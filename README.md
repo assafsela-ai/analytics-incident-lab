@@ -4,13 +4,15 @@ An email campaign reports **37.6% fewer visits**. Follow the numbers to the land
 
 ## Try the lab
 
-Download or clone the repository and open [docs/index.html](docs/index.html) in a browser. The demo works offline. It uses fictional data and needs no account, API key, package install, or backend.
+**[Open the live demo](https://assafsela-ai.github.io/analytics-incident-lab/)**. It uses fictional data and needs no account or API key.
+
+To run it offline, download or clone the repository and open [docs/index.html](docs/index.html) in a browser. The demo needs no package install or backend.
 
 1. Start with **Fieldnote launch**. Inspect the day of the template update, then compare GA4 visits with landing-page visits and orders.
 2. Open **Inspect links**, filter by **Needs review**, and select the updated hero. Replay the saved URL in the browser to see what the session would record.
 3. Download the findings or switch to **Grove launch**. It opens with the same campaign chart and different underlying evidence.
 
-**Case files** downloads the CSVs for the selected case. The web app and the skill helpers use the same calculation code. For a local HTTP preview, run `npm start` with Node.js 20 or later and open [localhost:4176](http://127.0.0.1:4176/). The `docs/` folder is ready for a static host or GitHub Pages.
+**Case files** downloads the CSVs for the selected case. The web app and the skill helpers use the same calculation code. For a local HTTP preview, run `npm start` with Node.js 20 or later and open [localhost:4176](http://127.0.0.1:4176/).
 
 ## Install the skills
 
