@@ -1,0 +1,5 @@
+link_id,label,expected_cid,destination_url
+hero,Email hero,ALPHA-01,https://example.test/spring?cid=ALPHA-01
+partner-a,Partner A,DUP-02,https://example.test/spring?cid=DUP-02
+partner-b,Partner B,DUP-02,https://example.test/spring?cid=DUP-02
+plus,Product grid,ALPHA+02,https://example.test/spring?cid=ALPHA%2B02

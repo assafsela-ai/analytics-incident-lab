@@ -1,0 +1,10 @@
+date,segment,attributed_visits,landing_visits,orders
+2026-04-13,Mobile,0,12,1
+2026-04-13,Desktop,0,9,1
+2026-04-14,Mobile,0,14,1
+2026-04-14,Desktop,0,10,1
+2026-04-15,Mobile,0,10,1
+2026-04-15,Desktop,0,10,1
+2026-04-20,Mobile,11,12,1
+2026-04-20,Desktop,9,10,1
+2026-04-22,Mobile,7,11,1

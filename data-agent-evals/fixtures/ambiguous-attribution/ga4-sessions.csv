@@ -1,0 +1,9 @@
+date,session_id,landing_url
+2026-04-22,S-001,https://example.test/spring?cid=ALPHA-01
+2026-04-22,S-002,https://example.test/spring?cid=ALPHA-010
+2026-04-22,S-003,https://example.test/spring
+2026-04-22,S-004,https://example.test/spring?cid=DUP-02
+2026-04-22,S-005,https://example.test/spring?cid=ALPHA-01&cid=EXTRA
+2026-04-22,S-006,no URL
+2026-04-22,S-007,https://example.test/spring?cid=ALPHA%2B02
+2026-04-22,S-008,https://example.test/spring?cid=alpha-01

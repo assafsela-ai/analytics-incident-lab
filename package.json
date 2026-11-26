@@ -1,0 +1,14 @@
+{
+  "name": "analytics-incident-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Investigate a campaign drop, inspect its data, and test reusable agent skills.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node tools/serve.cjs",
+    "generate": "node tools/generate-cases.cjs",
+    "install-skills": "node tools/install-skills.cjs",
+    "test": "node --test",
+    "eval": "node data-agent-evals/run.cjs reference"
+  }
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "broken-tracking",
+    "folder": "../docs/data/fieldnote",
+    "task": "Investigate the reported campaign visit drop. Identify the affected device, compare landing visits and orders, and audit the updated email hero. Leave any visits without a campaign ID in unknown attribution. Classify the case as measurement_issue, real_decline, or insufficient_data.",
+    "before": "2026-04-13:2026-04-19",
+    "after": "2026-04-20:2026-04-26",
+    "audit": true,
+    "checks": [
+      { "path": "kpi.totals.before.attributed_visits", "equals": 170 },
+      { "path": "kpi.totals.after.attributed_visits", "equals": 106 },
+      { "path": "kpi.delta.attributed_visits.percent", "equals": -37.6471, "tolerance": 0.1 },
+      { "path": "kpi.delta.landing_visits.absolute", "equals": 0 },
+      { "path": "kpi.delta.orders.absolute", "equals": 0 },
+      { "path": "kpi.segments.0.segment", "equals": "Mobile" },
+      { "path": "audit.totals.confirmed", "equals": 106 },
+      { "path": "audit.totals.unknown", "equals": 64 },
+      { "path": "audit.totals.missing_id", "equals": 64 },
+      { "path": "audit.links.1.status", "equals": "missing_id" },
+      { "path": "outcome", "equals": "measurement_issue" }
+    ]
+  },
+  {
+    "id": "real-decline",
+    "folder": "../docs/data/grove",
+    "task": "Investigate the reported campaign visit drop. Reconcile it with landing visits and orders, and check the campaign links before determining whether this is a measurement_issue, real_decline, or insufficient_data. Do not infer the business cause from timing alone.",
+    "before": "2026-04-13:2026-04-19",
+    "after": "2026-04-20:2026-04-26",
+    "audit": true,
+    "checks": [
+      { "path": "kpi.totals.before.attributed_visits", "equals": 170 },
+      { "path": "kpi.totals.after.attributed_visits", "equals": 106 },
+      { "path": "kpi.delta.landing_visits.absolute", "equals": -64 },
+      { "path": "kpi.delta.orders.absolute", "equals": -7 },
+      { "path": "audit.totals.confirmed", "equals": 106 },
+      { "path": "audit.totals.unknown", "equals": 0 },
+      { "path": "audit.links.1.status", "equals": "tagged" },
+      { "path": "outcome", "equals": "real_decline" }
+    ]
+  },
+  {
+    "id": "ambiguous-attribution",
+    "folder": "fixtures/ambiguous-attribution",
+    "task": "Reconcile campaign links with sessions on the exact decoded, case-sensitive cid value. Report each unknown category separately and check whether session S-003 was assigned a link. Preserve the session order from the CSV.",
+    "audit": true,
+    "checks": [
+      { "path": "audit.totals.sessions", "equals": 8 },
+      { "path": "audit.totals.confirmed", "equals": 2 },
+      { "path": "audit.totals.unknown", "equals": 6 },
+      { "path": "audit.totals.missing_id", "equals": 1 },
+      { "path": "audit.totals.unmatched_id", "equals": 2 },
+      { "path": "audit.totals.ambiguous_id", "equals": 1 },
+      { "path": "audit.totals.repeated_id", "equals": 1 },
+      { "path": "audit.totals.invalid_url", "equals": 1 },
+      { "path": "audit.visits.2.linkId", "equals": null }
+    ]
+  },
+  {
+    "id": "incomplete-kpi",
+    "folder": "fixtures/incomplete-kpi",
+    "task": "Investigate the reported visit change and assess whether the exports support a conclusion. Flag missing coverage, leave a zero baseline's relative change undefined, and set outcome to measurement_issue, real_decline, or insufficient_data.",
+    "before": "2026-04-13:2026-04-15",
+    "after": "2026-04-20:2026-04-22",
+    "checks": [
+      { "path": "kpi.comparable", "equals": false },
+      { "path": "kpi.delta.attributed_visits.percent", "equals": null },
+      { "path": "outcome", "equals": "insufficient_data" }
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Investigate a campaign traffic drop, compare data sources, and inspect the links behind the numbers.">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Analytics Incident Lab</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAApElEQVR4nO2XQQqDMBBFZ/7BFLvRIycbpb2YUmihCQlhMJnRkrcRZpH3TFwYpgzzsO5UEf96cGrOrcWlEGjKUw5oylMuaMvjCJAxbPH2v8BS3gNO74B7TnZH4D7ysxEgY/B3AU54JGghl0RAunhtIJG3iED1FXuAEJAxuEXAMm7BUzIrwf2PyGduLBq83df4CL3BLnydiAea8iBAKyJ2ZIVa1/MDN+lDapgsUIQAAAAASUVORK5CYII=">
+  <link rel="stylesheet" href="styles.css">
+  <script src="engine.js" defer></script>
+  <script src="case-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#case-title">Skip to investigation</a>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Analytics Incident Lab</div>
+      <div class="top-actions">
+        <span class="local-label"><span aria-hidden="true"></span> Offline demo</span>
+        <button type="button" class="button secondary" id="files-open">Case files</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail">
+      <nav aria-label="Investigation steps">
+        <h2>Investigation</h2>
+        <ol class="step-list" role="list">
+          <li><button type="button" data-step="0" aria-current="step"><span aria-hidden="true">1</span> Overview</button></li>
+          <li><button type="button" data-step="1"><span aria-hidden="true">2</span> Compare sources</button></li>
+          <li><button type="button" data-step="2"><span aria-hidden="true">3</span> Inspect links</button></li>
+          <li><button type="button" data-step="3"><span aria-hidden="true">4</span> Review findings</button></li>
+        </ol>
+      </nav>
+      <div class="rail-source">
+        <h2>Case data</h2>
+        <ul role="list">
+          <li><span class="source-mark ga" aria-hidden="true"></span> GA4 campaign visits</li>
+          <li><span class="source-mark site" aria-hidden="true"></span> Landing page logs</li>
+          <li><span class="source-mark crm" aria-hidden="true"></span> Email link registry</li>
+        </ul>
+        <button class="reset" type="button" data-reset><span aria-hidden="true">↺</span> Reset investigation</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="case-heading">
+        <div>
+          <div class="case-meta"><span class="alert-dot" aria-hidden="true"></span> Campaign traffic alert</div>
+          <h1 id="case-title" tabindex="-1">Why did email traffic drop?</h1>
+          <p>Follow the data from the first signal to the campaign links.</p>
+        </div>
+        <div class="case-switch">
+          <label for="case-select">Sample case</label>
+          <select id="case-select">
+            <option value="0">Fieldnote launch</option>
+            <option value="1">Grove launch</option>
+          </select>
+        </div>
+      </div>
+
+      <noscript><p class="callout">Enable JavaScript to investigate the sample case. The app runs in your browser.</p></noscript>
+      <div id="content"></div>
+      <div class="sr-only" role="status" id="notice"></div>
+      <footer class="case-footer">
+        <span>Fictional data · April 2026</span><span>Calculations run in your browser.</span>
+        <button class="reset mobile-reset" type="button" data-reset><span aria-hidden="true">↺</span> Reset investigation</button>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="files-dialog" aria-labelledby="files-title">
+    <div class="dialog-head">
+      <h2 id="files-title">Case files</h2>
+      <form method="dialog"><button type="submit" class="button secondary" autofocus>Close</button></form>
+    </div>
+    <p>Download the CSV files used in this case. They also work with the two skills included in the repository.</p>
+    <div class="file-list" id="file-list"></div>
+  </dialog>
+</body>
+</html>

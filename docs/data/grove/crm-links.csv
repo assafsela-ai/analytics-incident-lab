@@ -1,0 +1,4 @@
+link_id,label,expected_cid,destination_url
+hero-original,Original email hero,spring-hero-v1,https://grove.example/spring?utm_campaign=spring_launch&cid=spring-hero-v1
+hero-refresh,Updated email hero,spring-hero-v2,https://grove.example/spring?utm_campaign=spring_launch&cid=spring-hero-v2
+product-grid,Product grid,spring-product-grid,https://grove.example/spring?utm_campaign=spring_launch&cid=spring-product-grid
